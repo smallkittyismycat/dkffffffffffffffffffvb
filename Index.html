@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animal Company Fan Game - WebXR & Desktop</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #141820; font-family: sans-serif; color: #fff; user-select: none; }
+    #hud { position: absolute; top: 14px; left: 14px; background: rgba(12,15,22,0.82); padding: 12px 16px; border-radius: 10px; pointer-events: none; }
+    h2 { margin: 0 0 6px 0; font-size: 16px; color: #ff9c38; }
+    p { margin: 3px 0; font-size: 13px; color: #d0d6e0; }
+    #crosshair { position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; background: rgba(255,255,255,0.6); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <h2>Animal Company Fan Game (GitHub Pages)</h2>
+    <p><strong>Click Screen:</strong> Lock Mouse &amp; Look Around</p>
+    <p><strong>Left / Right Click:</strong> Close Fingers &amp; Push Ground (GTag Move)</p>
+    <p><strong>Hold T:</strong> Open Mouth (Talk) • <strong>Space:</strong> Hop</p>
+  </div>
+  <div id="crosshair"></div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://jsdelivr.net",
+        "three/addons/": "https://jsdelivr.net"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { VRButton } from 'three/addons/webxr/VRButton.js';
+
+    // 1. Scene, Renderer & WebXR Setup
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x161b24);
+    scene.fog = new THREE.Fog(0x161b24, 12, 45);
+
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.xr.enabled = true;
+    document.body.appendChild(renderer.domElement);
+    document.body.appendChild(VRButton.createButton(renderer));
+
+    // Lights
+    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.3);
+    dirLight.position.set(6, 12, 8);
+    scene.add(dirLight);
+
+    // 2. Map Environment (Floor + Climbing Blocks)
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(60, 60),
+      new THREE.MeshStandardMaterial({ color: 0x262d3a, roughness: 0.9 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    scene.add(floor);
+    scene.add(new THREE.GridHelper(60, 60, 0x3b4454, 0x2a313d));
+
+    const crateMat = new THREE.MeshStandardMaterial({ color: 0x4b5568, roughness: 0.7 });
+    for (let i = 0; i < 10; i++) {
+      const box = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.4 + (i % 3), 2.2), crateMat);
+      box.position.set(Math.sin(i * 1.4) * 9, (1.4 + (i % 3)) / 2, Math.cos(i * 1.4) * 9 - 5);
+      scene.add(box);
+    }
+
+    // 3. Build the Articulated Animal Company Cat Player Rig
+    const playerRig = new THREE.Group();
+    playerRig.position.set(0, 0, 3);
+    scene.add(playerRig);
+    camera.position.set(0, 1.55, 0);
+    playerRig.add(camera);
+
+    const mats = {
+      orange: new THREE.MeshStandardMaterial({ color: 0xff8a24, roughness: 0.7 }),
+      cream:  new THREE.MeshStandardMaterial({ color: 0xfcf5e4, roughness: 0.7 }),
+      pink:   new THREE.MeshStandardMaterial({ color: 0xfa8ead, roughness: 0.6 }),
+      black:  new THREE.MeshStandardMaterial({ color: 0x14141a, roughness: 0.5 }),
+      watchBand: new THREE.MeshStandardMaterial({ color: 0x22262e, roughness: 0.5 }),
+      watchScreen: new THREE.MeshStandardMaterial({ color: 0x3dff88, emissive: 0x18a84e, emissiveIntensity: 0.8 })
+    };
+
+    function box(w, h, d, mat, x, y, z) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z);
+      return m;
+    }
+
+    // Torso & Tail (visible when looking down!)
+    const torso = box(0.68, 0.75, 0.48, mats.orange, 0, 0.95, 0.08);
+    torso.add(box(0.42, 0.55, 0.04, mats.cream, 0, 0.02, -0.25));
+    playerRig.add(torso);
+
+    const tailPivot = new THREE.Group();
+    tailPivot.position.set(0, 0.72, 0.32);
+    tailPivot.add(box(0.14, 0.14, 0.45, mats.orange, 0, 0.05, 0.22));
+    playerRig.add(tailPivot);
+
+    // Helper to create a 4-fingered GTag Paw + Animal Company Wrist Watch
+    function createCatHand(isLeft) {
+      const side = isLeft ? -1 : 1;
+      const handRoot = new THREE.Group();
+
+      // Forearm segment trailing back from wrist
+      handRoot.add(box(0.16, 0.16, 0.65, mats.orange, 0, 0, 0.35));
+
+      // Animal Company Wrist Watch
+      const watchGroup = new THREE.Group();
+      watchGroup.position.set(0, 0, 0.14);
+      watchGroup.add(box(0.19, 0.19, 0.10, mats.watchBand, 0, 0, 0));
+      watchGroup.add(box(0.13, 0.04, 0.08, mats.watchScreen, 0, 0.09, 0)); // Glowing watch face on top!
+      handRoot.add(watchGroup);
+
+      // Cream Paw Palm + Pink Paw Pad
+      handRoot.add(box(0.24, 0.14, 0.24, mats.cream, 0, 0, -0.05));
+      handRoot.add(box(0.15, 0.02, 0.14, mats.pink, 0, -0.075, -0.05));
+
+      // 4 Articulated Fingers (curl around X axis when gripping!)
+      const fingers = [];
+      for (let i = -1; i <= 1; i++) {
+        const knuckle = new THREE.Group();
+        knuckle.position.set(i * 0.075, 0, -0.16);
+        knuckle.add(box(0.055, 0.06, 0.13, mats.cream, 0, 0, -0.06));
+        handRoot.add(knuckle);
+        fingers.push(knuckle);
+      }
+      // Thumb
+      const thumb = new THREE.Group();
+      thumb.position.set(-side * 0.12, -0.02, -0.04);
+      thumb.rotation.y = side * 0.6;
+      thumb.add(box(0.06, 0.06, 0.11, mats.cream, 0, 0, -0.05));
+      handRoot.add(thumb);
+      fingers.push(thumb);
+
+      return { root: handRoot, fingers, grip: 0 };
+    }
+
+    const leftHand  = createCatHand(true);
+    const rightHand = createCatHand(false);
+    leftHand.root.position.set(-0.36, 1.15, -0.45);
+    rightHand.root.position.set(0.36, 1.15, -0.45);
+    playerRig.add(leftHand.root, rightHand.root);
+
+    // WebXR VR Controllers (automatically take over hands when Enter VR is clicked!)
+    const ctrl0 = renderer.xr.getController(0);
+    const ctrl1 = renderer.xr.getController(1);
+    ctrl0.addEventListener('selectstart', () => leftHand.grip = 1);
+    ctrl0.addEventListener('selectend',   () => leftHand.grip = 0);
+    ctrl1.addEventListener('selectstart', () => rightHand.grip = 1);
+    ctrl1.addEventListener('selectend',   () => rightHand.grip = 0);
+    playerRig.add(ctrl0, ctrl1);
+
+    // 4. Desktop Mouse Look & Gorilla-Tag Ground Slap Controls
+    let yaw = 0, pitch = 0, mouthOpen = 0;
+    const velocity = new THREE.Vector3();
+
+    document.body.addEventListener('click', () => {
+      if (!renderer.xr.isPresenting) document.body.requestPointerLock();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (document.pointerLockElement !== document.body) return;
+      yaw   -= e.movementX * 0.0025;
+      pitch  = Math.max(-1.3, Math.min(1.3, pitch - e.movementY * 0.0025));
+    });
+
+    function pushOffGround(isLeft) {
+      const hand = isLeft ? leftHand : rightHand;
+      hand.grip = 1;
+      // Propel player forward & slightly upward like slapping the floor in Gorilla Tag!
+      const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+      velocity.addScaledVector(forward, 5.5);
+      if (playerRig.position.y <= 0.05) velocity.y = 4.2;
+    }
+
+    window.addEventListener('mousedown', (e) => {
+      if (e.button === 0) pushOffGround(true);
+      if (e.button === 2) pushOffGround(false);
+    });
+    window.addEventListener('mouseup', (e) => {
+      if (e.button === 0) leftHand.grip = 0;
+      if (e.button === 2) rightHand.grip = 0;
+    });
+    window.addEventListener('contextmenu', e => e.preventDefault());
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'KeyT') mouthOpen = 1;
+      if (e.code === 'Space' && playerRig.position.y <= 0.05) velocity.y = 5.0;
+    });
+    window.addEventListener('keyup', (e) => { if (e.code === 'KeyT') mouthOpen = 0; });
+
+    // 5. Game Loop
+    const clock = new THREE.Clock();
+    renderer.setAnimationLoop(() => {
+      const dt = Math.min(0.05, clock.getDelta());
+      const t  = clock.elapsedTime;
+
+      // Tail wag
+      tailPivot.rotation.y = Math.sin(t * 4) * 0.45;
+
+      // Desktop camera & hand swing follow
+      if (!renderer.xr.isPresenting) {
+        camera.rotation.order = 'YXZ';
+        camera.rotation.y = yaw;
+        camera.rotation.x = pitch;
+
+        const lReach = leftHand.grip ? -0.25 : 0;
+        const rReach = rightHand.grip ? -0.25 : 0;
+        leftHand.root.position.set(-0.34, 1.15 + lReach, -0.52 + lReach * 0.4);
+        rightHand.root.position.set(0.34, 1.15 + rReach, -0.52 + rReach * 0.4);
+        leftHand.root.rotation.y = yaw;
+        rightHand.root.rotation.y = yaw;
+      } else {
+        // VR Headset Controller Tracking
+        leftHand.root.position.copy(ctrl0.position);
+        leftHand.root.quaternion.copy(ctrl0.quaternion);
+        rightHand.root.position.copy(ctrl1.position);
+        rightHand.root.quaternion.copy(ctrl1.quaternion);
+      }
+
+      // Smoothly curl fingers when gripping
+      for (const hand of [leftHand, rightHand]) {
+        const targetCurl = hand.grip ? -1.4 : -0.15;
+        hand.fingers.forEach((f, idx) => {
+          if (idx < 3) f.rotation.x += (targetCurl - f.rotation.x) * 14 * dt;
+          else f.rotation.z += (hand.grip ? 0.8 : 0.2 - f.rotation.z) * 14 * dt;
+        });
+      }
+
+      // Simple Physics (Gravity + Ground Friction)
+      velocity.y -= 12.0 * dt;
+      playerRig.position.addScaledVector(velocity, dt);
+      if (playerRig.position.y < 0) {
+        playerRig.position.y = 0;
+        velocity.y = 0;
+        velocity.x *= 0.86;
+        velocity.z *= 0.86;
+      }
+
+      renderer.render(scene, camera);
+    });
+  </script>
+</body>
+</html>

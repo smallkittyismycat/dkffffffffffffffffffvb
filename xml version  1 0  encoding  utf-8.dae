@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://collada.org" version="1.4.1">
+  <asset>
+    <unit name="meter" meter="1"/>
+    <up_axis>Y_UP</up_axis>
+  </asset>
+
+  <library_effects>
+    <effect id="fx_orange"><profile_COMMON><technique sid="common"><lambert><diffuse><color>1.0 0.54 0.14 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+    <effect id="fx_stripe"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.72 0.30 0.05 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+    <effect id="fx_cream"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.99 0.96 0.90 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+    <effect id="fx_pink"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.98 0.56 0.68 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+    <effect id="fx_eye"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.18 0.85 0.42 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+    <effect id="fx_black"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.06 0.06 0.08 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+    <effect id="fx_mouth"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.52 0.11 0.16 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+    <effect id="fx_watch_band"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.16 0.18 0.22 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+    <effect id="fx_watch_screen"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.25 1.00 0.55 1</color></diffuse><emission><color>0.12 0.55 0.28 1</color></emission></lambert></technique></profile_COMMON></effect>
+  </library_effects>
+
+  <library_materials>
+    <material id="mat_orange" name="OrangeFur"><instance_effect url="#fx_orange"/></material>
+    <material id="mat_stripe" name="DarkStripe"><instance_effect url="#fx_stripe"/></material>
+    <material id="mat_cream"  name="CreamFur"><instance_effect url="#fx_cream"/></material>
+    <material id="mat_pink"   name="CutePink"><instance_effect url="#fx_pink"/></material>
+    <material id="mat_eye"    name="GreenEye"><instance_effect url="#fx_eye"/></material>
+    <material id="mat_black"  name="JetBlack"><instance_effect url="#fx_black"/></material>
+    <material id="mat_mouth"  name="MouthRed"><instance_effect url="#fx_mouth"/></material>
+    <material id="mat_wband"  name="WatchBand"><instance_effect url="#fx_watch_band"/></material>
+    <material id="mat_wscrn"  name="WatchScreen"><instance_effect url="#fx_watch_screen"/></material>
+  </library_materials>
+
+  <library_geometries>
+    <!-- TORSO -->
+    <geometry id="geo_torso">
+      <mesh>
+        <source id="s_torso">
+          <float_array id="a_torso" count="36">
+            -0.56 0.25 0.40  0.56 0.25 0.40  0.56 1.25 0.40 -0.56 1.25 0.40
+            -0.56 0.25 -0.40 0.56 0.25 -0.40 0.56 1.25 -0.40 -0.56 1.25 -0.40
+            -0.32 0.42 0.42  0.32 0.42 0.42  0.32 1.15 0.42 -0.32 1.15 0.42
+          </float_array>
+          <technique_common><accessor source="#a_torso" count="12" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+        </source>
+        <vertices id="v_torso"><input semantic="POSITION" source="#s_torso"/></vertices>
+        <triangles material="mat_orange" count="12"><input semantic="VERTEX" source="#v_torso" offset="0"/><p>0 1 2 0 2 3 1 5 6 1 6 2 5 4 7 5 7 6 4 0 3 4 3 7 3 2 6 3 6 7 4 5 1 4 1 0</p></triangles>
+        <triangles material="mat_cream" count="2"><input semantic="VERTEX" source="#v_torso" offset="0"/><p>8 9 10 8 10 11</p></triangles>
+      </mesh>
+    </geometry>
+
+    <!-- UPPER HEAD, EARS, EYES & SNOUT -->
+    <geometry id="geo_head">
+      <mesh>
+        <source id="s_head">
+          <float_array id="a_head" count="153">
+            -0.66 1.32 0.56  0.66 1.32 0.56  0.66 2.22 0.56 -0.66 2.22 0.56
+            -0.66 1.32 -0.56 0.66 1.32 -0.56 0.66 2.22 -0.56 -0.66 2.22 -0.56
+            -0.62 2.22 0.24 -0.18 2.22 0.24 -0.18 2.22 -0.20 -0.62 2.22 -0.20 -0.45 2.94 0.02
+             0.18 2.22 0.24  0.62 2.22 0.24  0.62 2.22 -0.20  0.18 2.22 -0.20  0.45 2.94 0.02
+            -0.52 2.24 0.25 -0.25 2.24 0.25 -0.44 2.78 0.14
+             0.25 2.24 0.25  0.52 2.24 0.25  0.44 2.78 0.14
+            -0.48 1.72 0.58 -0.18 1.72 0.58 -0.18 2.02 0.58 -0.48 2.02 0.58
+             0.18 1.72 0.58  0.48 1.72 0.58  0.48 2.02 0.58  0.18 2.02 0.58
+            -0.38 1.77 0.60 -0.28 1.77 0.60 -0.28 1.97 0.60 -0.38 1.97 0.60
+             0.28 1.77 0.60  0.38 1.77 0.60  0.38 1.97 0.60  0.28 1.97 0.60
+            -0.25 1.48 0.56  0.25 1.48 0.56  0.25 1.68 0.56 -0.25 1.68 0.56
+            -0.20 1.50 0.78  0.20 1.50 0.78  0.20 1.66 0.78 -0.20 1.66 0.78
+            -0.08 1.65 0.80  0.08 1.65 0.80  0.00 1.56 0.82
+          </float_array>
+          <technique_common><accessor source="#a_head" count="51" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+        </source>
+        <vertices id="v_head"><input semantic="POSITION" source="#s_head"/></vertices>
+        <triangles material="mat_orange" count="20"><input semantic="VERTEX" source="#v_head" offset="0"/><p>0 1 2 0 2 3 1 5 6 1 6 2 5 4 7 5 7 6 4 0 3 4 3 7 3 2 6 3 6 7 4 5 1 4 1 0 8 9 12 9 10 12 10 11 12 11 8 12 13 14 17 14 15 17 15 16 17 16 13 17</p></triangles>
+        <triangles material="mat_pink" count="3"><input semantic="VERTEX" source="#v_head" offset="0"/><p>18 19 20 21 22 23 48 50 49</p></triangles>
+        <triangles material="mat_eye" count="4"><input semantic="VERTEX" source="#v_head" offset="0"/><p>24 25 26 24 26 27 28 29 30 28 30 31</p></triangles>
+        <triangles material="mat_black" count="4"><input semantic="VERTEX" source="#v_head" offset="0"/><p>32 33 34 32 34 35 36 37 38 36 38 39</p></triangles>
+        <triangles material="mat_cream" count="8"><input semantic="VERTEX" source="#v_head" offset="0"/><p>40 44 47 40 47 43 41 45 46 41 46 42 43 47 46 43 46 42 44 45 46 44 46 47</p></triangles>
+        <triangles material="mat_mouth" count="2"><input semantic="VERTEX" source="#v_head" offset="0"/><p>40 41 45 40 45 44</p></triangles>
+      </mesh>
+    </geometry>
+
+    <!-- HINGED LOWER JAW -->
+    <geometry id="geo_jaw">
+      <mesh>
+        <source id="s_jaw">
+          <float_array id="a_jaw" count="36">
+            -0.21 -0.12 0.00  0.21 -0.12 0.00  0.21 0.00 0.00 -0.21 0.00 0.00
+            -0.17 -0.10 0.19  0.17 -0.10 0.19  0.17 0.00 0.19 -0.17 0.00 0.19
+            -0.10  0.01 0.03  0.10  0.01 0.03  0.10 0.01 0.16 -0.10 0.01 0.16
+          </float_array>
+          <technique_common><accessor source="#a_jaw" count="12" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+        </source>
+        <vertices id="v_jaw"><input semantic="POSITION" source="#s_jaw"/></vertices>
+        <triangles material="mat_cream" count="8"><input semantic="VERTEX" source="#v_jaw" offset="0"/><p>0 1 5 0 5 4 1 2 6 1 6 5 3 0 4 3 4 7 4 5 6 4 6 7</p></triangles>
+        <triangles material="mat_mouth" count="2"><input semantic="VERTEX" source="#v_jaw" offset="0"/><p>3 2 6 3 6 7</p></triangles>
+        <triangles material="mat_pink" count="2"><input semantic="VERTEX" source="#v_jaw" offset="0"/><p>8 11 10 8 10 9</p></triangles>
+      </mesh>
+    </geometry>
+
+    <!-- EXTRA-LONG UPPER ARM (0.95m) -->
+    <geometry id="geo_upper_arm">
+      <mesh>
+        <source id="s_uarm">
+          <float_array id="a_uarm" count="24">
+            -0.14 -0.95 0.14  0.14 -0.95 0.14  0.14 0.05 0.14 -0.14 0.05 0.14
+            -0.14 -0.95 -0.14 0.14 -0.95 -0.14 0.14 0.05 -0.14 -0.14 0.05 -0.14
+          </float_array>
+          <technique_common><accessor source="#a_uarm" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+        </source>
+        <vertices id="v_uarm"><input semantic="POSITION" source="#s_uarm"/></vertices>
+        <triangles material="mat_orange" count="12"><input semantic="VERTEX" source="#v_uarm" offset="0"/><p>0 1 2 0 2 3 1 5 6 1 6 2 5 4 7 5 7 6 4 0 3 4 3 7 3 2 6 3 6 7 4 5 1 4 1 0</p></triangles>
+      </mesh>
+    </geometry>
+
+    <!-- EXTRA-LONG FOREARM WITH ANIMAL COMPANY WRIST WATCH (0.85m) -->
+    <geometry id="geo_forearm_watch">
+      <mesh>
+        <source id="s_farm">
+          <float_array id="a_farm" count="72">
+            <!-- Forearm (0-7) -->
+            -0.13 -0.85 0.13  0.13 -0.85 0.13  0.13 0.04 0.13 -0.13 0.04 0.13
+            -0.13 -0.85 -0.13 0.13 -0.85 -0.13 0.13 0.04 -0.13 -0.13 0.04 -0.13
+            <!-- Watch Strap Band near Wrist (8-15) -->
+            -0.15 -0.80 0.15  0.15 -0.80 0.15  0.15 -0.68 0.15 -0.15 -0.68 0.15
+            -0.15 -0.80 -0.15 0.15 -0.80 -0.15 0.15 -0.68 -0.15 -0.15 -0.68 -0.15
+            <!-- Watch Casing & Glowing Screen on Top of Wrist (16-23) -->
+            -0.10 -0.79 -0.18  0.10 -0.79 -0.18  0.10 -0.69 -0.18 -0.10 -0.69 -0.18
+            -0.07 -0.77 -0.19  0.07 -0.77 -0.19  0.07 -0.71 -0.19 -0.07 -0.71 -0.19
+          </float_array>
+          <technique_common><accessor source="#a_farm" count="24" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+        </source>
+        <vertices id="v_farm"><input semantic="POSITION" source="#s_farm"/></vertices>
+        <triangles material="mat_orange" count="12"><input semantic="VERTEX" source="#v_farm" offset="0"/><p>0 1 2 0 2 3 1 5 6 1 6 2 5 4 7 5 7 6 4 0 3 4 3 7 3 2 6 3 6 7 4 5 1 4 1 0</p></triangles>
+        <triangles material="mat_wband" count="14"><input semantic="VERTEX" source="#v_farm" offset="0"/><p>8 9 10 8 10 11 9 13 14 9 14 10 13 12 15 13 15 14 12 8 11 12 11 15 11 10 14 11 14 15 12 13 9 12 9 8 17 16 19 17 19 18</p></triangles>
+        <triangles material="mat_wscrn" count="2"><input semantic="VERTEX" source="#v_farm" offset="0"/><p>21 20 23 21 23 22</p></triangles>
+      </mesh>
+    </geometry>
+
+    <!-- PAW PALM (Controller Tracking Root at 0,0,0) -->
+    <geometry id="geo_palm">
+      <mesh>
+        <source id="s_palm">
+          <float_array id="a_palm" count="36">
+            -0.17 -0.22 0.14  0.17 -0.22 0.14  0.17 0.02 0.14 -0.17 0.02 0.14
+            -0.17 -0.22 -0.14 0.17 -0.22 -0.14 0.17 0.02 -0.14 -0.17 0.02 -0.14
+            -0.11 -0.18 0.15  0.11 -0.18 0.15  0.11 -0.04 0.15 -0.11 -0.04 0.15
+          </float_array>
+          <technique_common><accessor source="#a_palm" count="12" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+        </source>
+        <vertices id="v_palm"><input semantic="POSITION" source="#s_palm"/></vertices>
+        <triangles material="mat_cream" count="12"><input semantic="VERTEX" source="#v_palm" offset="0"/><p>0 1 2 0 2 3 1 5 6 1 6 2 5 4 7 5 7 6 4 0 3 4 3 7 3 2 6 3 6 7 4 5 1 4 1 0</p></triangles>
+        <triangles material="mat_pink" count="2"><input semantic="VERTEX" source="#v_palm" offset="0"/><p>8 9 10 8 10 11</p></triangles>
+      </mesh>
+    </geometry>
+
+    <!-- ARTICULATED FINGER / THUMB SEGMENT (Pivot at Knuckle 0,0,0) -->
+    <geometry id="geo_finger">
+      <mesh>
+        <source id="s_fngr">
+          <float_array id="a_fngr" count="24">
+            -0.042 -0.16 0.045  0.042 -0.16 0.045  0.042 0.01 0.045 -0.042 0.01 0.045
+            -0.042 -0.16 -0.045 0.042 -0.16 -0.045 0.042 0.01 -0.045 -0.042 0.01 -0.045
+          </float_array>
+          <technique_common><accessor source="#a_fngr" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+        </source>
+        <vertices id="v_fngr"><input semantic="POSITION" source="#s_fngr"/></vertices>
+        <triangles material="mat_cream" count="12"><input semantic="VERTEX" source="#v_fngr" offset="0"/><p>0 1 2 0 2 3 1 5 6 1 6 2 5 4 7 5 7 6 4 0 3 4 3 7 3 2 6 3 6 7 4 5 1 4 1 0</p></triangles>
+      </mesh>
+    </geometry>
+
+    <!-- TAIL -->
+    <geometry id="geo_tail">
+      <mesh>
+        <source id="s_tail">
+          <float_array id="a_tail" count="36">
+            -0.10 -0.08 -0.45  0.10 -0.08 -0.45  0.10 0.10 -0.45 -0.10 0.10 -0.45
+            -0.10 -0.08  0.00  0.10 -0.08  0.00  0.10 0.10  0.00 -0.10 0.10  0.00
+            -0.09  0.38 -0.68  0.09  0.38 -0.68  0.09 0.54 -0.68 -0.09 0.54 -0.68
+          </float_array>
+          <technique_common><accessor source="#a_tail" count="12" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common>
+        </source>
+        <vertices id="v_tail"><input semantic="POSITION" source="#s_tail"/></vertices>
+        <triangles material="mat_orange" count="8"><input semantic="VERTEX" source="#v_tail" offset="0"/><p>0 1 2 0 2 3 1 5 6 1 6 2 4 0 3 4 3 7 3 2 6 3 6 7</p></triangles>
+        <triangles material="mat_stripe" count="8"><input semantic="VERTEX" source="#v_tail" offset="0"/><p>8 9 10 8 10 11 9 1 2 9 2 10 0 8 11 0 11 3 3 2 10 3 10 11</p></triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+
+  <!-- ANIMATIONS: MOUTH, ARMS, TAIL + FINGER GRIP CURL -->
+  <library_animations>
+    <animation id="anim_jaw">
+      <source id="t_jaw"><float_array id="ta_jaw" count="5">0 0.25 0.5 0.75 1.0</float_array><technique_common><accessor source="#ta_jaw" count="5"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="v_anim_jaw"><float_array id="va_jaw" count="5">0 24 4 28 0</float_array><technique_common><accessor source="#va_jaw" count="5"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="smp_jaw"><input semantic="INPUT" source="#t_jaw"/><input semantic="OUTPUT" source="#v_anim_jaw"/></sampler>
+      <channel source="#smp_jaw" target="MouthJaw/rotX.ANGLE"/>
+    </animation>
+    <animation id="anim_lshld">
+      <source id="t_lshld"><float_array id="ta_lshld" count="3">0 0.5 1.0</float_array><technique_common><accessor source="#ta_lshld" count="3"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="v_anim_lshld"><float_array id="va_lshld" count="3">-42 42 -42</float_array><technique_common><accessor source="#va_lshld" count="3"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="smp_lshld"><input semantic="INPUT" source="#t_lshld"/><input semantic="OUTPUT" source="#v_anim_lshld"/></sampler>
+      <channel source="#smp_lshld" target="LeftShoulder/rotX.ANGLE"/>
+    </animation>
+    <animation id="anim_lelb">
+      <source id="t_lelb"><float_array id="ta_lelb" count="3">0 0.5 1.0</float_array><technique_common><accessor source="#ta_lelb" count="3"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="v_anim_lelb"><float_array id="va_lelb" count="3">-50 -15 -50</float_array><technique_common><accessor source="#va_lelb" count="3"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="smp_lelb"><input semantic="INPUT" source="#t_lelb"/><input semantic="OUTPUT" source="#v_anim_lelb"/></sampler>
+      <channel source="#smp_lelb" target="LeftElbow/rotX.ANGLE"/>
+    </animation>
+    <animation id="anim_rshld">
+      <source id="t_rshld"><float_array id="ta_rshld" count="3">0 0.5 1.0</float_array><technique_common><accessor source="#ta_rshld" count="3"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="v_anim_rshld"><float_array id="va_rshld" count="3">42 -42 42</float_array><technique_common><accessor source="#va_rshld" count="3"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="smp_rshld"><input semantic="INPUT" source="#t_rshld"/><input semantic="OUTPUT" source="#v_anim_rshld"/></sampler>
+      <channel source="#smp_rshld" target="RightShoulder/rotX.ANGLE"/>
+    </animation>
+    <animation id="anim_relb">
+      <source id="t_relb"><float_array id="ta_relb" count="3">0 0.5 1.0</float_array><technique_common><accessor source="#ta_relb" count="3"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="v_anim_relb"><float_array id="va_relb" count="3">-15 -50 -15</float_array><technique_common><accessor source="#va_relb" count="3"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="smp_relb"><input semantic="INPUT" source="#t_relb"/><input semantic="OUTPUT" source="#v_anim_relb"/></sampler>
+      <channel source="#smp_relb" target="RightElbow/rotX.ANGLE"/>
+    </animation>
+    <animation id="anim_tail">
+      <source id="t_tail"><float_array id="ta_tail" count="3">0 0.5 1.0</float_array><technique_common><accessor source="#ta_tail" count="3"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="v_anim_tail"><float_array id="va_tail" count="3">-28 28 -28</float_array><technique_common><accessor source="#va_tail" count="3"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="smp_tail"><input semantic="INPUT" source="#t_tail"/><input semantic="OUTPUT" source="#v_anim_tail"/></sampler>
+      <channel source="#smp_tail" target="TailBase/rotY.ANGLE"/>
+    </animation>
+    <!-- Finger Grip Close & Open Demo (0 deg open -> -110 deg closed fist) -->
+    <animation id="anim_lf1">
+      <source id="t_lf1"><float_array id="ta_lf1" count="3">0 0.5 1.0</float_array><technique_common><accessor source="#ta_lf1" count="3"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="v_lf1"><float_array id="va_lf1" count="3">-10 -110 -10</float_array><technique_common><accessor source="#va_lf1" count="3"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="smp_lf1"><input semantic="INPUT" source="#t_lf1"/><input semantic="OUTPUT" source="#v_lf1"/></sampler>
+      <channel source="#smp_lf1" target="L_Index/rotX.ANGLE"/>
+    </animation>
+    <animation id="anim_lf2">
+      <source id="t_lf2"><float_array id="ta_lf2" count="3">0 0.5 1.0</float_array><technique_common><accessor source="#ta_lf2" count="3"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="v_lf2"><float_array id="va_lf2" count="3">-10 -110 -10</float_array><technique_common><accessor source="#va_lf2" count="3"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="smp_lf2"><input semantic="INPUT" source="#t_lf2"/><input semantic="OUTPUT" source="#v_lf2"/></sampler>
+      <channel source="#smp_lf2" target="L_Middle/rotX.ANGLE"/>
+    </animation>
+    <animation id="anim_lf3">
+      <source id="t_lf3"><float_array id="ta_lf3" count="3">0 0.5 1.0</float_array><technique_common><accessor source="#ta_lf3" count="3"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="v_lf3"><float_array id="va_lf3" count="3">-10 -110 -10</float_array><technique_common><accessor source="#va_lf3" count="3"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="smp_lf3"><input semantic="INPUT" source="#t_lf3"/><input semantic="OUTPUT" source="#v_lf3"/></sampler>
+      <channel source="#smp_lf3" target="L_Pinky/rotX.ANGLE"/>
+    </animation>
+    <animation id="anim_rf1">
+      <source id="t_rf1"><float_array id="ta_rf1" count="3">0 0.5 1.0</float_array><technique_common><accessor source="#ta_rf1" count="3"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="v_rf1"><float_array id="va_rf1" count="3">-110 -10 -110</float_array><technique_common><accessor source="#va_rf1" count="3"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="smp_rf1"><input semantic="INPUT" source="#t_rf1"/><input semantic="OUTPUT" source="#v_rf1"/></sampler>
+      <channel source="#smp_rf1" target="R_Index/rotX.ANGLE"/>
+    </animation>
+    <animation id="anim_rf2">
+      <source id="t_rf2"><float_array id="ta_rf2" count="3">0 0.5 1.0</float_array><technique_common><accessor source="#ta_rf2" count="3"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="v_rf2"><float_array id="va_rf2" count="3">-110 -10 -110</float_array><technique_common><accessor source="#va_rf2" count="3"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="smp_rf2"><input semantic="INPUT" source="#t_rf2"/><input semantic="OUTPUT" source="#v_rf2"/></sampler>
+      <channel source="#smp_rf2" target="R_Middle/rotX.ANGLE"/>
+    </animation>
+    <animation id="anim_rf3">
+      <source id="t_rf3"><float_array id="ta_rf3" count="3">0 0.5 1.0</float_array><technique_common><accessor source="#ta_rf3" count="3"><param name="TIME" type="float"/></accessor></technique_common></source>
+      <source id="v_rf3"><float_array id="va_rf3" count="3">-110 -10 -110</float_array><technique_common><accessor source="#va_rf3" count="3"><param name="ANGLE" type="float"/></accessor></technique_common></source>
+      <sampler id="smp_rf3"><input semantic="INPUT" source="#t_rf3"/><input semantic="OUTPUT" source="#v_rf3"/></sampler>
+      <channel source="#smp_rf3" target="R_Pinky/rotX.ANGLE"/>
+    </animation>
+  </library_animations>
+
+  <!-- FULL CONTROLLER & FINGER HIERARCHY -->
+  <library_visual_scenes>
+    <visual_scene id="Scene" name="AnimalCompanyCat">
+      <node id="CatRoot" name="CatRoot">
+        <instance_geometry url="#geo_torso"/>
+        <instance_geometry url="#geo_head"/>
+
+        <node id="MouthJaw" name="MouthJaw">
+          <translate>0 1.46 0.56</translate>
+          <rotate sid="rotX">1 0 0 0</rotate>
+          <instance_geometry url="#geo_jaw"/>
+        </node>
+
+        <!-- LEFT ARM -> WRIST/WATCH -> CONTROLLER HAND -> 4 FINGERS -->
+        <node id="LeftShoulder" name="LeftShoulder">
+          <translate>-0.70 1.12 0</translate>
+          <rotate sid="rotZ">0 0 1 -10</rotate>
+          <rotate sid="rotX">1 0 0 0</rotate>
+          <instance_geometry url="#geo_upper_arm"/>
+          <node id="LeftElbow" name="LeftElbow">
+            <translate>0 -0.95 0</translate>
+            <rotate sid="rotX">1 0 0 -25</rotate>
+            <instance_geometry url="#geo_forearm_watch"/>
+            <!-- Attach Left VR Controller Target Here -->
+            <node id="LeftHandController" name="LeftHandController">
+              <translate>0 -0.85 0</translate>
+              <rotate sid="rotX">1 0 0 0</rotate>
+              <rotate sid="rotY">0 1 0 0</rotate>
+              <rotate sid="rotZ">0 0 1 0</rotate>
+              <instance_geometry url="#geo_palm"/>
+              <node id="L_Index" name="L_Index"><translate>-0.11 -0.22 0.06</translate><rotate sid="rotX">1 0 0 -15</rotate><instance_geometry url="#geo_finger"/></node>
+              <node id="L_Middle" name="L_Middle"><translate>0.00 -0.22 0.06</translate><rotate sid="rotX">1 0 0 -15</rotate><instance_geometry url="#geo_finger"/></node>
+              <node id="L_Pinky" name="L_Pinky"><translate>0.11 -0.22 0.06</translate><rotate sid="rotX">1 0 0 -15</rotate><instance_geometry url="#geo_finger"/></node>
+              <node id="L_Thumb" name="L_Thumb"><translate>0.17 -0.10 0.06</translate><rotate sid="rotZ">0 0 1 45</rotate><rotate sid="rotX">1 0 0 -35</rotate><instance_geometry url="#geo_finger"/></node>
+            </node>
+          </node>
+        </node>
+
+        <!-- RIGHT ARM -> WRIST/WATCH -> CONTROLLER HAND -> 4 FINGERS -->
+        <node id="RightShoulder" name="RightShoulder">
+          <translate>0.70 1.12 0</translate>
+          <rotate sid="rotZ">0 0 1 10</rotate>
+          <rotate sid="rotX">1 0 0 0</rotate>
+          <instance_geometry url="#geo_upper_arm"/>
+          <node id="RightElbow" name="RightElbow">
+            <translate>0 -0.95 0</translate>
+            <rotate sid="rotX">1 0 0 -25</rotate>
+            <instance_geometry url="#geo_forearm_watch"/>
+            <!-- Attach Right VR Controller Target Here -->
+            <node id="RightHandController" name="RightHandController">
+              <translate>0 -0.85 0</translate>
+              <rotate sid="rotX">1 0 0 0</rotate>
+              <rotate sid="rotY">0 1 0 0</rotate>
+              <rotate sid="rotZ">0 0 1 0</rotate>
+              <instance_geometry url="#geo_palm"/>
+              <node id="R_Index" name="R_Index"><translate>0.11 -0.22 0.06</translate><rotate sid="rotX">1 0 0 -15</rotate><instance_geometry url="#geo_finger"/></node>
+              <node id="R_Middle" name="R_Middle"><translate>0.00 -0.22 0.06</translate><rotate sid="rotX">1 0 0 -15</rotate><instance_geometry url="#geo_finger"/></node>
+              <node id="R_Pinky" name="R_Pinky"><translate>-0.11 -0.22 0.06</translate><rotate sid="rotX">1 0 0 -15</rotate><instance_geometry url="#geo_finger"/></node>
+              <node id="R_Thumb" name="R_Thumb"><translate>-0.17 -0.10 0.06</translate><rotate sid="rotZ">0 0 1 -45</rotate><rotate sid="rotX">1 0 0 -35</rotate><instance_geometry url="#geo_finger"/></node>
+            </node>
+          </node>
+        </node>
+
+        <node id="TailBase" name="TailBase">
+          <translate>0 0.42 -0.40</translate>
+          <rotate sid="rotY">0 1 0 0</rotate>
+          <instance_geometry url="#geo_tail"/>
+        </node>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+
+  <scene><instance_visual_scene url="#Scene"/></scene>
+</COLLADA>
